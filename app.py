@@ -16,7 +16,17 @@ hajime = df.head(7).mean()
 saigo = df.tail(7).mean()
 sa = saigo - hajime
 
-st.subheader('最近7日の平均と、最初の7日との差')
+sa = saigo - hajime
+
+kaishi = df.index[0]
+saishin = df.index[-1]
+
+st.write(f'計測期間：{kaishi:%Y年%m月%d日} 〜 {saishin:%Y年%m月%d日}（{len(df)}日間）')
+st.write('毎朝の体重計のデータを、Pythonで集計しています。')
+
+st.subheader('最近7日間の平均')
+st.caption('下の小さい数字は、計測を始めた最初の7日間の平均との差です。')
+st.metric('体重 kg', round(saigo['weight_kg'], 1), round(sa['weight_kg'], 1))
 st.metric('体重 kg', round(saigo['weight_kg'], 1), round(sa['weight_kg'], 1))
 st.metric('脂肪の重さ kg', round(saigo['脂肪の重さ'], 1), round(sa['脂肪の重さ'], 1))
 st.metric('筋肉量 kg', round(saigo['muscle_mass_kg'], 1), round(sa['muscle_mass_kg'], 1))
